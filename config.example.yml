@@ -1,0 +1,54 @@
+# Warp Proxy Configuration
+
+# CLIProxyAPI endpoint
+api:
+  base_url: http://localhost:8317
+  key: your-api-key-here
+
+# Proxy authentication (optional, recommended for VPS)
+# When set, clients must use HTTPS_PROXY=http://user:pass@host:port
+proxy_auth:
+  user: ""
+  pass: ""
+
+# Override ALL requests to use this model (ignores model_mappings)
+# Leave empty to use model_mappings instead
+model_override: ""
+
+# Model mappings: map Warp model names to your preferred models
+# Supports wildcard patterns (fnmatch-style):
+#   *        matches everything
+#   ?        matches any single character
+#   [seq]    matches any character in seq
+#
+# Rules are evaluated top-to-bottom, first match wins.
+# If no rule matches, the original model name is passed through.
+model_mappings:
+  "auto*": gemini-2.5-pro
+  gemini-3-pro: gemini-2.5-pro
+  gemini-3-flash: gemini-2.5-flash
+  claude-sonnet: claude-sonnet-4-20250514
+  claude-3.5-sonnet: claude-sonnet-4-20250514
+  gpt-4o: gpt-4o
+  gpt-4.1: gpt-4.1
+  o3: o3
+  # Wildcard examples:
+  # gpt*: gpt-5.3-codex
+  # claude*: claude-sonnet-4-20250514
+  # "*": default-model  # catch-all fallback
+
+# Context window management
+# max_context_tokens: approximate token budget for the conversation.
+#   When the total estimated tokens exceed this limit, older messages
+#   are summarized automatically before sending to the API.
+#   Set to 0 to disable summarization. Default: 120000
+max_context_tokens: 120000
+
+# Debug logging
+debug: false
+
+# Passthrough mode: when true, proxy only logs/decodes all traffic
+# but forwards requests to Warp's real API unchanged.
+# Useful for researching the native Warp protocol.
+# When false (default), requests are rewritten and sent to CLIProxyAPI.
+passthrough: false

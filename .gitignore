@@ -1,0 +1,38 @@
+# Secrets
+.env
+config.yml
+
+# Python
+__pycache__/
+.pytest_cache/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+
+# Debug artifacts
+debug.log
+debug_proxied.log
+log.txt
+last_request.pb
+last_openai_req.json
+last_sse_response.txt
+*.db
+
+# Binary / RE artifacts
+stable_original
+*.id0
+*.id1
+*.id2
+*.nam
+*.til
+*.i64
+*.idb
+
+# Task management
+.beads-village/
+.beads/
+.mail/
+.reservations/
+*.pem

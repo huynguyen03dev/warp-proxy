@@ -1,0 +1,16 @@
+services:
+  mitmproxy:
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile
+    container_name: warp-proxy
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - ./data:/app/data
+      - ./config.yml:/app/config.yml:ro
+    environment:
+      - TZ=Asia/Ho_Chi_Minh
+      - WARP_PROXY_LOG_DIR=/app/data
+      - CONFIG_PATH=/app/config.yml

@@ -1,0 +1,13 @@
+.git
+.beads*
+.mail
+.reservations
+__pycache__
+*.pyc
+debug.log
+log.txt
+last_*.json
+last_*.pb
+last_*.txt
+stable_original
+.env
